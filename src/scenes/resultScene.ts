@@ -29,7 +29,7 @@ export class ResultScene implements Scene {
 
   enter(): void {
     const cx = VIEW_WIDTH / 2;
-    const { points, clears, cellsCleared, remaining, reason } = this.result;
+    const { points, reason } = this.result;
 
     const title = new Text({
       text: TITLES[reason],
@@ -52,22 +52,12 @@ export class ResultScene implements Scene {
     pointsText.anchor.set(0.5);
     pointsText.position.set(cx, 350);
 
-    const stats = new Text({
-      text: `Số lần ăn: ${clears}\nSố ô đã ăn: ${cellsCleared}\nSố ô còn lại: ${remaining}`,
-      style: {
-        fontFamily: 'Arial', fontSize: 26, fill: 0xffffff,
-        align: 'center', lineHeight: 42,
-      },
-    });
-    stats.anchor.set(0.5);
-    stats.position.set(cx, 510);
-
     const replay = new Button('Chơi lại', () => this.callbacks.onReplay());
     replay.position.set(cx - 150, 680);
     const menu = new Button('Menu', () => this.callbacks.onMenu());
     menu.position.set(cx + 150, 680);
 
-    this.container.addChild(title, caption, pointsText, stats, replay, menu);
+    this.container.addChild(title, caption, pointsText, replay, menu);
 
     if (points > 0) {
       const counter = { v: 0 };
