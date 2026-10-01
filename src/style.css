@@ -1,0 +1,4 @@
+html, body { margin: 0; height: 100%; background: #0f1720; }
+#app { display: flex; justify-content: center; align-items: center; height: 100%; }
+/* co canvas vừa cửa sổ, giữ tỉ lệ 1024:800 */
+#app canvas { width: min(100vw, calc(100vh * var(--ratio))) !important; height: auto !important; }

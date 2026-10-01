@@ -1,0 +1,22 @@
+{
+  "name": "grid-number",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.2"
+  },
+  "dependencies": {
+    "@pixi/sound": "^6.0.1",
+    "gsap": "^3.15.0",
+    "pixi.js": "^8.21.0"
+  }
+}
