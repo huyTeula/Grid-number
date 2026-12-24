@@ -10,9 +10,10 @@
   "sounds": {
     "score": "score.mp3",
     "cancel": "cancel.mp3",
-    "music": "music.mp3"
+    "music": "Twilight Serenity.mp3"
   },
-  "font": "Arial",
+  "font": "OceanDigits",
+  "fontFile": "ocean.ttf",
   "colors": {
     "background": "#0b3b5c",
     "board": "#0a2a44",

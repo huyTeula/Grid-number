@@ -1,10 +1,12 @@
-import { Assets, Color, type Texture } from 'pixi.js';
-import { Sound } from '@pixi/sound';
-import { pick } from '../utils/random';
-import type { Theme, ThemeColors, ThemeManifest } from './types';
+import { Assets, Color, type Texture } from "pixi.js";
+import { Sound } from "@pixi/sound";
+import { pick } from "../utils/random";
+import type { Theme, ThemeColors, ThemeManifest } from "./types";
+import { DIGIT_FONT_FAMILY, DIGIT_FONT_OFFSET } from "../config";
+import { loadFont } from "../utils/fonts";
 
 /** Thêm id vào đây khi có theme mới (kèm thư mục public/themes/<id>/). */
-export const THEME_IDS: readonly string[] = ['ocean'];
+export const THEME_IDS: readonly string[] = ["ocean"];
 
 const DEFAULT_COLORS: ThemeColors = {
   background: 0x1b2733,
@@ -29,9 +31,9 @@ function parseColor(value: string | undefined, fallback: number): number {
 
 async function fileExists(url: string): Promise<boolean> {
   try {
-    const res = await fetch(url, { method: 'HEAD' });
-    const type = res.headers.get('content-type') ?? '';
-    return res.ok && !type.includes('text/html');
+    const res = await fetch(url, { method: "HEAD" });
+    const type = res.headers.get("content-type") ?? "";
+    return res.ok && !type.includes("text/html");
   } catch {
     return false;
   }
@@ -39,7 +41,7 @@ async function fileExists(url: string): Promise<boolean> {
 
 async function loadManifest(base: string, id: string): Promise<ThemeManifest> {
   try {
-    const res = await fetch(base + 'theme.json');
+    const res = await fetch(base + "theme.json");
     if (res.ok) return { id, name: id, ...(await res.json()) };
   } catch {
     /* không có file hoặc JSON hỏng -> dùng mặc định */
@@ -47,7 +49,10 @@ async function loadManifest(base: string, id: string): Promise<ThemeManifest> {
   return { id, name: id };
 }
 
-async function loadTexture(base: string, file?: string): Promise<Texture | undefined> {
+async function loadTexture(
+  base: string,
+  file?: string
+): Promise<Texture | undefined> {
   if (!file) return undefined;
   const url = base + file;
   if (!(await fileExists(url))) return undefined;
@@ -58,7 +63,10 @@ async function loadTexture(base: string, file?: string): Promise<Texture | undef
   }
 }
 
-async function loadSound(base: string, file?: string): Promise<Sound | undefined> {
+async function loadSound(
+  base: string,
+  file?: string
+): Promise<Sound | undefined> {
   if (!file) return undefined;
   const url = base + file;
   if (!(await fileExists(url))) return undefined;
@@ -78,7 +86,11 @@ async function loadSound(base: string, file?: string): Promise<Sound | undefined
 async function buildTheme(id: string): Promise<Theme> {
   const base = `${import.meta.env.BASE_URL}themes/${id}/`;
   const m = await loadManifest(base, id);
-
+  let fontFamily: string[] = DIGIT_FONT_FAMILY;
+  if (m.font) {
+    const ready = m.fontFile ? await loadFont(base + m.fontFile, m.font) : true;
+    if (ready) fontFamily = [m.font, ...DIGIT_FONT_FAMILY];
+  }
   const [background, board, cell, selection, fxClear, score, cancel, music] =
     await Promise.all([
       loadTexture(base, m.background),
@@ -97,7 +109,7 @@ async function buildTheme(id: string): Promise<Theme> {
   return {
     id: m.id,
     name: m.name,
-    font: m.font ?? 'Arial',
+    fontFamily,
     colors: {
       background: parseColor(c.background, d.background),
       board: parseColor(c.board, d.board),
@@ -107,8 +119,12 @@ async function buildTheme(id: string): Promise<Theme> {
       select: parseColor(c.select, d.select),
       fx: parseColor(c.fx, d.fx),
     },
+    digitOffset: {
+      x: m.digitOffset?.x ?? DIGIT_FONT_OFFSET.x,
+      y: m.digitOffset?.y ?? DIGIT_FONT_OFFSET.y,
+    },
     idle: {
-      enabled: (m.idle?.type ?? 'none') === 'bob',
+      enabled: (m.idle?.type ?? "none") === "bob",
       amplitude: m.idle?.amplitude ?? 3,
       duration: m.idle?.duration ?? 1.6,
     },

@@ -47,9 +47,9 @@ export class PlayScene implements Scene {
     this.board = new BoardView(theme);
 
     const cx = VIEW_WIDTH / 2;
-    const pauseBtn = new Button('Tạm dừng', () => this.setPaused(true), 130, 46, 20);
+    const pauseBtn = new Button('Pause', () => this.setPaused(true), 130, 46, 20);
     pauseBtn.position.set(cx - 70, 46);
-    const exitBtn = new Button('Thoát', () => this.callbacks.onExit(), 110, 46, 20);
+    const exitBtn = new Button('Exit', () => this.callbacks.onExit(), 110, 46, 20);
     exitBtn.position.set(cx + 70, 46);
 
     this.pauseOverlay = new PauseOverlay(

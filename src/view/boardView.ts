@@ -24,7 +24,7 @@ export class BoardView extends Container {
     this.theme = theme;
     this.selection = new SelectionView(theme);
     this.position.set(BOARD_X, BOARD_Y);
-
+    this.cellLayer.interactiveChildren = false;
     const fw = COLS * CELL_SIZE + FRAME_PAD * 2;
     const fh = ROWS * CELL_SIZE + FRAME_PAD * 2;
     const tex = theme.textures.board;

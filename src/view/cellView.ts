@@ -2,9 +2,11 @@ import { Container, Graphics, Sprite, Text, type DestroyOptions } from 'pixi.js'
 import gsap from 'gsap';
 import { CELL_SIZE } from '../config';
 import type { Theme } from '../theme/types';
+import { inkShiftX } from '../utils/glyphCenter';
 
 const PAD = 3;
-
+const FONT_SIZE = 40;
+const FONT_BOLD = false;
 export class CellView extends Container {
   private readonly digit: Text;
 
@@ -26,15 +28,16 @@ export class CellView extends Container {
     this.digit = new Text({
       text: String(value),
       style: {
-        fontFamily: theme.font,
-        fontSize: Math.round(CELL_SIZE * 0.47),
-        fontWeight: 'bold',
+        fontFamily: theme.fontFamily,
+        fontSize: FONT_SIZE,
         fill: theme.colors.digit,
         stroke: { color: theme.colors.digitStroke, width: 4 },
       },
     });
     this.digit.anchor.set(0.5);
-    this.digit.position.set(CELL_SIZE / 2, CELL_SIZE / 2);
+    const shiftX = inkShiftX(String(value), theme.fontFamily, FONT_SIZE, FONT_BOLD);
+    const baseY = CELL_SIZE / 2 + theme.digitOffset.y;
+    this.digit.position.set(CELL_SIZE / 2 + theme.digitOffset.x + shiftX, baseY);
 
     this.addChild(tile, this.digit);
     this.pivot.set(CELL_SIZE / 2, CELL_SIZE / 2); // scale quanh tâm ô
@@ -46,7 +49,7 @@ export class CellView extends Container {
         duration,
         ease: 'sine.inOut',
         yoyo: true,
-        repeat: -1,
+
         delay: Math.random() * duration,
       });
     }

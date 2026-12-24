@@ -1,4 +1,5 @@
 import { Container, Graphics, Text } from 'pixi.js';
+import { UI_FONT_FAMILY } from '../config';
 
 export class Button extends Container {
   constructor(
@@ -6,7 +7,7 @@ export class Button extends Container {
     onClick: () => void,
     width = 260,
     height = 64,
-    fontSize = 26,
+    fontSize = 24,
   ) {
     super();
 
@@ -16,7 +17,7 @@ export class Button extends Container {
 
     const text = new Text({
       text: caption,
-      style: { fontFamily: 'Arial', fontSize, fontWeight: 'bold', fill: 0xffffff },
+      style: { fontFamily: UI_FONT_FAMILY, fontSize, fill: 0xffffff },
     });
     text.anchor.set(0.5);
     text.position.set(width / 2, height / 2);

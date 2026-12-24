@@ -1,5 +1,5 @@
 import { Container, Graphics, Text } from 'pixi.js';
-import { VIEW_HEIGHT, VIEW_WIDTH } from '../config';
+import { UI_FONT_FAMILY, VIEW_HEIGHT, VIEW_WIDTH } from '../config';
 import { Button } from './button';
 
 export class PauseOverlay extends Container {
@@ -13,15 +13,15 @@ export class PauseOverlay extends Container {
     dim.eventMode = 'static'; // chặn tương tác với phần bên dưới
 
     const title = new Text({
-      text: 'TẠM DỪNG',
-      style: { fontFamily: 'Arial', fontSize: 72, fontWeight: 'bold', fill: 0xffffff },
+      text: 'PAUSE',
+      style: { fontFamily: UI_FONT_FAMILY, fontSize: 72, fill: 0xffffff },
     });
     title.anchor.set(0.5);
     title.position.set(cx, 280);
 
-    const resume = new Button('Tiếp tục', onResume);
+    const resume = new Button('Resume', onResume);
     resume.position.set(cx, 420);
-    const exit = new Button('Thoát', onExit);
+    const exit = new Button('Exit', onExit);
     exit.position.set(cx, 510);
 
     this.addChild(dim, title, resume, exit);

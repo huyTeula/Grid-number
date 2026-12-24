@@ -1,10 +1,10 @@
 import { Container, Text } from 'pixi.js';
-import { BOARD_X, CELL_SIZE, COLS, LOW_TIME_SECONDS } from '../config';
+import { BOARD_X, CELL_SIZE, COLS, LOW_TIME_SECONDS, UI_FONT_FAMILY } from '../config';
 
 const formatTime = (s: number): string =>
   `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-const style = { fontFamily: 'Arial', fontSize: 28, fontWeight: 'bold' as const, fill: 0xffffff };
+const style = { fontFamily: UI_FONT_FAMILY, fontSize: 24, fill: 0xffffff };
 
 export class Hud extends Container {
   private readonly scoreText = new Text({ text: '', style: { ...style } });
@@ -20,12 +20,12 @@ export class Hud extends Container {
   }
 
   setScore(points: number): void {
-    this.scoreText.text = `Điểm: ${points}`;
+    this.scoreText.text = `Score: ${points}`;
   }
 
   /** seconds: số giây còn lại (làm tròn lên). */
   setTime(seconds: number): void {
-    this.timeText.text = `Thời gian: ${formatTime(seconds)}`;
+    this.timeText.text = `Time: ${formatTime(seconds)}`;
     const low = seconds <= LOW_TIME_SECONDS;
     if (low !== this.low) {
       this.low = low;
